@@ -75,7 +75,6 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.85.0",
-    "lint-staged": "^17.7.0",
     "typescript": "^5.3.3"
   }
 }
