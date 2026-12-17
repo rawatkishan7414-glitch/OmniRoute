@@ -1,0 +1,81 @@
+{
+  "name": "omniroute-vscode-chatbot",
+  "displayName": "OmniRoute Chatbot",
+  "description": "A VS Code chatbot connected to a local OmniRoute server, with automatic model discovery, token usage and saved chat history.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:omniroute.chatView"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "omniroute.openChat",
+        "title": "OmniRoute: Open Chat"
+      },
+      {
+        "command": "omniroute.startServer",
+        "title": "OmniRoute: Start Server"
+      },
+      {
+        "command": "omniroute.stopServer",
+        "title": "OmniRoute: Stop Server"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "omniroute",
+          "title": "OmniRoute",
+          "icon": "media/route.svg"
+        }
+      ]
+    },
+    "views": {
+      "omniroute": [
+        {
+          "id": "omniroute.chatView",
+          "name": "AI Chat"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OmniRoute Chatbot",
+      "properties": {
+        "omniroute.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:20128/v1",
+          "description": "OmniRoute OpenAI-compatible API base URL."
+        },
+        "omniroute.model": {
+          "type": "string",
+          "default": "",
+          "description": "Optional model override. Leave blank to automatically use the first model returned by OmniRoute."
+        },
+        "omniroute.startMenuName": {
+          "type": "string",
+          "default": "OmniRoute",
+          "description": "Text used to find the OmniRoute shortcut in the Windows Start Menu."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "lint-staged": "^17.7.0",
+    "typescript": "^5.3.3"
+  }
+}
